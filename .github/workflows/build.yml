@@ -1,8 +1,9 @@
 name: Build VoidLink IPA
 
 on:
+  workflow_dispatch:
   push:
-    branches: [ "feat/frame_pacing_metal" ]
+    branches: [ "Integration" ]
 
 jobs:
   build:
@@ -11,7 +12,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Checkout submodules
         run: "git submodule update --init --recursive"
